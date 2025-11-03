@@ -1887,6 +1887,11 @@
                      cameraSelect.appendChild(option);
                 });
                 cameraSelect.disabled = false;
+                cameraSelect.addEventListener('change', () => {
+    if (isScanning) {
+        startVideo(); // สั่งให้เริ่มวิดีโอใหม่ด้วยกล้องที่เลือก
+    }
+});
             } catch (err) {
                 console.error("Error enumerating devices:", err);
                 cameraSelect.innerHTML = '<option>ไม่สามารถเข้าถึงกล้อง</option>';
